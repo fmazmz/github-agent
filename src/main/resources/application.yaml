@@ -1,0 +1,45 @@
+
+spring:
+  application:
+    name: github-agent
+  docker:
+    compose:
+      enabled: false
+
+github:
+  api-base-url: https://api.github.com
+  token: ${GITHUB_TOKEN:}
+  default-private-repo: true
+  default-auto-init: true
+  require-token-on-startup: false
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  model: gpt-4.1
+  architect-model: gpt-4.1
+  require-key-on-startup: false
+
+agent:
+  instructions:
+    storage-path: data/agent-instructions
+  bootstrap:
+    docs-path: data/bootstrap
+
+logging:
+  level:
+    org.fmazmz.githubagent: DEBUG
+
+llm:
+  cost:
+    log-path: data/llm-usage/usage.jsonl
+    default-input-usd-per-1m: 2.00
+    default-output-usd-per-1m: 8.00
+    models:
+      gpt-4.1:
+        input-usd-per-1m: 2.00
+        output-usd-per-1m: 8.00
+      gpt-4.1-mini:
+        input-usd-per-1m: 0.40
+        output-usd-per-1m: 1.60
+server:
+  port: 18082
